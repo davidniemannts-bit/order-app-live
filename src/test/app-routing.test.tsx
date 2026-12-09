@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the public customer ordering page with its restaurant slug", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/r/cafe-niemann?tisch=7");
+
+    expect(matches.at(-1)?.routeId).toBe("/r/$slug");
+  });
 });

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { getPublicRestaurant } from "@/lib/restaurant.functions";
+import { getPublicRestaurant, type PublicRestaurant } from "@/lib/restaurant.functions";
 import { placeOrder } from "@/lib/orders";
 import { supabase } from "@/integrations/supabase/client";
 import { euro, ORDER_STATUS_LABEL, readableOn } from "@/lib/format";
@@ -135,7 +135,7 @@ function CustomerOrderPage() {
     },
     refetchInterval: (query) => {
       const status = query.state.data?.status;
-      return !status || ["completed", "cancelled"].includes(status) ? 4000 : 4000;
+      return status && ["completed", "cancelled"].includes(status) ? false : 4000;
     },
     refetchIntervalInBackground: true,
     retry: 1,
@@ -456,8 +456,8 @@ function OrderStatusView({
   onBack,
   brandStyle,
 }: {
-  restaurant: ReturnType<typeof getPublicRestaurant> extends Promise<infer T> ? NonNullable<T>["restaurant"] : never;
-  query: { data?: OrderStatus; isPending: boolean; isError: boolean; error: Error | null; refetch: () => unknown };
+  restaurant: PublicRestaurant["restaurant"];
+  query: { data: OrderStatus | undefined; isPending: boolean; isError: boolean; error: Error | null; refetch: () => unknown };
   onBack: () => void;
   brandStyle: Record<string, string>;
 }) {
