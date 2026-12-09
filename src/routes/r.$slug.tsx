@@ -114,7 +114,7 @@ function CustomerOrderPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const [table, setTable] = useState(search.tisch);
+  const [table, setTable] = useState(search.tisch === undefined ? "" : String(search.tisch));
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
 
