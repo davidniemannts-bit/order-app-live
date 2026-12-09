@@ -30,9 +30,12 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/r/$slug")({
   staticData: { sitemap: false, importedDocument: { html: { lang: "de" } } },
-  validateSearch: (search) => ({
-    tisch: typeof search["tisch"] === "string" ? search["tisch"].slice(0, 20) : "",
-    bestellung: typeof search["bestellung"] === "string" ? search["bestellung"].slice(0, 60) : "",
+  validateSearch: (search: Record<string, unknown>): { tisch?: string | undefined; bestellung?: string | undefined } => ({
+    tisch:
+      typeof search["tisch"] === "string" || typeof search["tisch"] === "number"
+        ? String(search["tisch"]).slice(0, 20)
+        : undefined,
+    bestellung: typeof search["bestellung"] === "string" ? search["bestellung"].slice(0, 60) : undefined,
   }),
   loader: async ({ params }) => {
     const result = await getPublicRestaurant({ data: { slug: params.slug } });
