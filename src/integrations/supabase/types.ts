@@ -22,6 +22,7 @@ export type Database = {
           position: number
           restaurant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -58,6 +59,7 @@ export type Database = {
           restaurant_id: string
           sold_out: boolean
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -106,6 +108,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           menu_item_id?: string | null
@@ -149,6 +152,7 @@ export type Database = {
           table_number: string | null
           total: number
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -215,6 +219,7 @@ export type Database = {
           table_enabled: boolean
           welcome_text: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string
           address?: string | null
