@@ -217,7 +217,7 @@ function CustomerOrderPage() {
     void navigate({
       to: "/r/$slug",
       params: { slug: restaurant.slug },
-      search: { tisch: search.tisch, bestellung: "" },
+      search: { tisch: search.tisch, bestellung: undefined },
     });
   }
 
