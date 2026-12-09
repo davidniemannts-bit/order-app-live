@@ -31,8 +31,8 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/r/$slug")({
   staticData: { sitemap: false, importedDocument: { html: { lang: "de" } } },
   validateSearch: (search) => ({
-    tisch: typeof search.tisch === "string" ? search.tisch.slice(0, 20) : "",
-    bestellung: typeof search.bestellung === "string" ? search.bestellung.slice(0, 60) : "",
+    tisch: typeof search["tisch"] === "string" ? search["tisch"].slice(0, 20) : "",
+    bestellung: typeof search["bestellung"] === "string" ? search["bestellung"].slice(0, 60) : "",
   }),
   loader: async ({ params }) => {
     const result = await getPublicRestaurant({ data: { slug: params.slug } });
@@ -198,7 +198,7 @@ function CustomerOrderPage() {
       await navigate({
         to: "/r/$slug",
         params: { slug: restaurant.slug },
-        search: (previous) => ({ ...previous, bestellung: id }),
+        search: { tisch: search.tisch, bestellung: id },
         replace: true,
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -214,7 +214,7 @@ function CustomerOrderPage() {
     void navigate({
       to: "/r/$slug",
       params: { slug: restaurant.slug },
-      search: (previous) => ({ ...previous, bestellung: "" }),
+      search: { tisch: search.tisch, bestellung: "" },
     });
   }
 
